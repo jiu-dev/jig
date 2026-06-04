@@ -3,370 +3,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Comparateur Light Jigging · Tahiti</title>
+<title>Setup Jig — Ma config vs celle du pote</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#071a1f; --abyss:#0a242b; --deep:#0e3038; --teal:#13525f;
-    --foam:#5fd4c2; --foam-dim:#3a9b8d; --coral:#ff6f4d; --coral-dim:#d9542f;
-    --sand:#ece0c8; --paper:#f5efe2; --muted:#8fb3b2; --line:rgba(236,224,200,.14);
-    --good:#5fd4c2; --bad:#ff9170;
+    --foam:#5fd4c2; --foam-dim:#3a9b8d; --coral:#ff6f4d; --sand:#ece0c8;
+    --paper:#f5efe2; --muted:#8fb3b2; --line:rgba(236,224,200,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   body{
     background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(95,212,194,.10), transparent 60%),
-      radial-gradient(900px 500px at 5% 10%, rgba(255,111,77,.08), transparent 55%),
-      linear-gradient(180deg, var(--ink), var(--abyss) 60%, var(--ink));
-    color:var(--paper); font-family:'DM Sans',sans-serif; line-height:1.55;
-    min-height:100vh; -webkit-font-smoothing:antialiased;
+      radial-gradient(1100px 560px at 82% -10%, rgba(95,212,194,.10), transparent 60%),
+      radial-gradient(820px 480px at 4% 8%, rgba(255,111,77,.08), transparent 55%),
+      linear-gradient(180deg,var(--ink),var(--abyss) 60%,var(--ink));
+    color:var(--paper);font-family:'DM Sans',sans-serif;line-height:1.5;min-height:100vh;
+    -webkit-font-smoothing:antialiased;padding-bottom:60px;
   }
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
-  /* ---- HERO ---- */
-  header.hero{padding:64px 0 30px;border-bottom:1px solid var(--line)}
-  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.34em;
+  header{padding:52px 0 18px}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.32em;
     text-transform:uppercase;color:var(--foam);display:flex;align-items:center;gap:12px}
-  .kicker::before{content:"";width:34px;height:1px;background:var(--foam)}
-  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(38px,7vw,76px);
-    line-height:.96;letter-spacing:-.02em;margin:18px 0 14px}
+  .kicker::before{content:"";width:32px;height:1px;background:var(--foam)}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(32px,6vw,56px);
+    line-height:.98;letter-spacing:-.02em;margin:16px 0 12px}
   h1 em{font-style:italic;font-weight:500;color:var(--coral)}
-  .lede{max-width:640px;color:var(--sand);font-size:17px}
-  .lede b{color:var(--paper)}
+  .sub{color:var(--sand);font-size:16px;max-width:580px}
 
-  /* ---- TROPICAL CALLOUT ---- */
-  .reef{margin:30px 0 6px;border:1px solid rgba(255,111,77,.3);border-radius:14px;
-    background:linear-gradient(120deg,rgba(255,111,77,.10),rgba(255,111,77,.02));
-    padding:18px 20px;display:flex;gap:16px;align-items:flex-start}
-  .reef .ic{font-size:24px;line-height:1}
-  .reef h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--coral);margin-bottom:5px}
-  .reef p{font-size:14.5px;color:var(--sand)}
-
-  /* ---- TABS ---- */
-  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 4px}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;border-bottom:1px solid var(--line);padding-bottom:18px}
   .tab{font-family:'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--line);
-    background:rgba(236,224,200,.03);color:var(--sand);padding:13px 18px;border-radius:12px;
-    font-size:14.5px;font-weight:500;transition:.25s;position:relative;display:flex;
-    flex-direction:column;gap:2px;min-width:150px}
-  .tab .t-name{font-weight:700;color:var(--paper);letter-spacing:-.01em}
-  .tab .t-price{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted)}
+    background:rgba(236,224,200,.03);color:var(--sand);padding:12px 20px;border-radius:12px;
+    font-size:15px;font-weight:700;transition:.22s}
   .tab:hover{border-color:var(--foam-dim);transform:translateY(-2px)}
   .tab.on{background:var(--foam);border-color:var(--foam);color:var(--ink)}
-  .tab.on .t-name,.tab.on .t-price{color:var(--ink)}
-  .tab .badge{position:absolute;top:-9px;right:12px;background:var(--coral);color:#fff;
-    font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;padding:3px 8px;
-    border-radius:20px;text-transform:uppercase}
 
-  /* ---- PANEL ---- */
-  .panel{display:none;animation:rise .45s ease both}
+  .panel{display:none;animation:rise .4s ease both}
   .panel.on{display:block}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  .summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
-    gap:18px;padding:26px 0 22px;border-bottom:1px solid var(--line)}
-  .summary .desc{max-width:560px}
-  .summary h2{font-family:'Fraunces',serif;font-size:30px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
-  .summary h2 .who{font-size:13px;font-family:'Space Mono',monospace;color:var(--foam);
-    display:block;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;font-weight:400}
-  .summary p{font-size:14.5px;color:var(--sand)}
-  .total{text-align:right;flex-shrink:0}
-  .total .lab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+  .intro{padding:22px 0 4px;color:var(--sand);font-size:14.5px;max-width:680px}
+  .intro b{color:var(--paper)}
+
+  .controls{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin:16px 0 4px}
+  .toggle{display:flex;flex-direction:column;gap:7px}
+  .toggle .lab{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--muted)}
-  .total .val{font-family:'Fraunces',serif;font-weight:900;font-size:46px;line-height:1;color:var(--foam)}
-  .total .val small{font-size:22px;color:var(--sand)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .seg button{font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:transparent;
+    color:var(--sand);padding:9px 15px;font-size:13.5px;font-weight:600;transition:.2s}
+  .seg button.on{background:var(--foam);color:var(--ink)}
 
-  /* ---- ITEM CARDS ---- */
-  .items{display:flex;flex-direction:column;gap:14px;margin:26px 0}
-  .item{border:1px solid var(--line);border-radius:16px;background:rgba(236,224,200,.025);
-    padding:20px 22px;transition:.25s}
-  .item:hover{border-color:var(--foam-dim);background:rgba(95,212,194,.04)}
-  .item-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
-  .role{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--coral);margin-bottom:4px}
-  .item h3{font-family:'Fraunces',serif;font-size:21px;font-weight:600;letter-spacing:-.01em}
-  .price{font-family:'Space Mono',monospace;font-weight:700;font-size:19px;color:var(--foam);white-space:nowrap}
-  .role-desc{font-size:14px;color:var(--sand);margin:10px 0 14px;max-width:680px}
-  .role-desc b{color:var(--paper)}
-  .pc{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-bottom:16px}
-  @media(max-width:620px){.pc{grid-template-columns:1fr}}
-  .pc li{list-style:none;font-size:13.3px;color:var(--sand);display:flex;gap:8px;align-items:flex-start}
-  .pc li.g::before{content:"▲";color:var(--good);font-size:9px;margin-top:4px}
-  .pc li.b::before{content:"▼";color:var(--bad);font-size:9px;margin-top:4px}
-  .buys{display:flex;flex-wrap:wrap;gap:8px}
-  .buy{font-family:'DM Sans',sans-serif;text-decoration:none;font-size:12.5px;font-weight:600;
-    color:var(--ink);background:var(--sand);padding:8px 14px;border-radius:9px;transition:.2s;
-    display:inline-flex;align-items:center;gap:6px}
-  .buy:hover{background:var(--foam);transform:translateY(-1px)}
-  .buy.alt{background:transparent;color:var(--sand);border:1px solid var(--line)}
-  .buy.alt:hover{border-color:var(--foam);color:var(--foam);background:transparent}
-  .buy::after{content:"↗";font-size:11px;opacity:.6}
+  table{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:14px}
+  thead th{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink);background:var(--foam);padding:11px 12px;text-align:left}
+  thead th.num{text-align:right}thead th.ctr{text-align:center}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:hover{background:rgba(95,212,194,.04)}
+  .prod{font-weight:600;color:var(--paper)}
+  .spec{color:var(--muted);font-size:12.5px;margin-top:2px}
+  td.num{text-align:right;font-family:'Space Mono',monospace;white-space:nowrap}
+  td.ctr{text-align:center}
+  td .line-tot{color:var(--foam)}
+  .sec td{background:rgba(255,111,77,.07);font-family:'Space Mono',monospace;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:700;padding:9px 12px}
+  input.qty{width:48px;background:rgba(236,224,200,.06);border:1px solid var(--line);
+    color:var(--paper);font-family:'Space Mono',monospace;font-size:13px;text-align:center;
+    border-radius:7px;padding:5px 4px}
+  input.qty:focus{outline:none;border-color:var(--foam)}
+  .buy{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:11px;font-weight:600;
+    text-decoration:none;border-bottom:1px solid;padding-bottom:1px}
+  .buy.direct{color:var(--foam);border-color:var(--foam-dim)}
+  .buy.search{color:var(--muted);border-color:rgba(143,179,178,.4)}
+  .buy:hover{color:var(--paper);border-color:var(--paper)}
+  .buy .tag{font-family:'Space Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 
-  /* ---- GLOSSARY ---- */
-  .section-h{font-family:'Fraunces',serif;font-size:28px;font-weight:600;margin:54px 0 6px;letter-spacing:-.01em}
-  .section-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
-  .acc{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden;background:rgba(236,224,200,.02)}
-  .acc summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15.5px;
-    display:flex;justify-content:space-between;align-items:center;list-style:none}
-  .acc summary::-webkit-details-marker{display:none}
-  .acc summary .q{font-family:'Space Mono',monospace;font-size:11px;color:var(--foam);
-    letter-spacing:.14em;text-transform:uppercase}
-  .acc summary::after{content:"+";font-family:'Space Mono',monospace;color:var(--coral);font-size:20px}
-  .acc[open] summary::after{content:"–"}
-  .acc .body{padding:0 20px 18px;font-size:14px;color:var(--sand)}
-  .acc .body b{color:var(--paper)}
+  .grand{display:flex;justify-content:flex-end;align-items:baseline;gap:16px;
+    padding:22px 12px 0;border-top:2px solid var(--foam);margin-top:-1px}
+  .grand .lab{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .grand .val{font-family:'Fraunces',serif;font-weight:900;font-size:42px;line-height:1;color:var(--foam)}
+  .grand .val small{font-size:21px;color:var(--sand)}
 
-  /* ---- ORDER NOTE ---- */
-  .order{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
-  @media(max-width:620px){.order{grid-template-columns:1fr}}
-  .order .box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(236,224,200,.025)}
-  .order .box h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--foam);margin-bottom:8px}
-  .order .box p{font-size:13.6px;color:var(--sand)}
+  .notes{margin:30px 0 0;border:1px solid var(--line);border-radius:14px;background:rgba(236,224,200,.025);padding:18px 22px}
+  .notes h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--foam);margin-bottom:10px}
+  .notes li{list-style:none;font-size:13.5px;color:var(--sand);margin-bottom:8px;display:flex;gap:9px}
+  .notes li::before{content:"–";color:var(--coral)}
+  .notes b{color:var(--paper)}
 
-  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 70px;
-    font-size:12.5px;color:var(--muted);font-family:'Space Mono',monospace;line-height:1.7}
-  footer b{color:var(--sand)}
+  /* comparison */
+  .cmp{margin:22px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .cmp-head{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;background:var(--deep)}
+  .cmp-head div{padding:14px 16px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .cmp-head .me{color:var(--ink);background:var(--foam);font-weight:700}
+  .cmp-head .you{color:var(--sand)}
+  .cmp-head .lbl{color:var(--muted)}
+  .cmp-row{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;border-top:1px solid var(--line)}
+  .cmp-row>div{padding:13px 16px;font-size:13.5px}
+  .cmp-row .poste{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-weight:700}
+  .cmp-row .me{background:rgba(95,212,194,.06);color:var(--paper)}
+  .cmp-row .you{color:var(--sand)}
+  .cmp-row b{color:var(--foam)}
+  .diff{font-size:12px;color:var(--muted);margin-top:4px}
+  .verdict{margin:22px 0 0;border:1px solid rgba(255,111,77,.3);border-radius:14px;
+    background:linear-gradient(120deg,rgba(255,111,77,.10),rgba(255,111,77,.02));padding:20px 22px}
+  .verdict h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:9px}
+  .verdict p{font-size:14px;color:var(--sand);margin-bottom:9px}
+  .verdict b{color:var(--paper)}
+  @media(max-width:640px){
+    .cmp-head,.cmp-row{grid-template-columns:1fr}
+    .cmp-row>div{border-top:1px solid var(--line)}
+    .cmp-head{display:none}
+    .cmp-row .poste::after{content:"";display:block}
+  }
+  footer{margin-top:26px;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--muted);line-height:1.7}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-  <header class="hero">
-    <div class="kicker">Light Jigging · Passes de Tahiti · Juin 2026</div>
-    <h1>Le bon matos,<br><em>comparé</em> pièce par pièce.</h1>
-    <p class="lede">Quatre configurations construites autour du setup light jigging que tu m'as montré. Chaque élément est expliqué — <b>à quoi il sert</b>, ses forces et ses limites — avec des liens d'achat chez des revendeurs <b>français</b>. Choisis un onglet pour comparer.</p>
-
-    <div class="reef">
-      <div class="ic">🪸</div>
-      <div>
-        <h4>Réflexe tropical avant tout</h4>
-        <p>Le corail et les requins pointes noires coupent et arrachent du matériel — les locaux en perdent régulièrement. Conclusion : milieu de gamme assumé + beaucoup de consommables, plutôt que du flagship fragile au porte-monnaie. Et <b>rince tout à l'eau douce après chaque sortie</b> : c'est ça qui fait durer un moulinet en milieu salé, bien plus que la marque.</p>
-      </div>
-    </div>
+  <header>
+    <div class="kicker">Light Jigging · Tahiti</div>
+    <h1>Setup Jig — <em>face à face</em></h1>
+    <p class="sub">Ta config recommandée, celle de ton pote, et la comparaison des deux. Les deux premières sont interactives (quantités + liens d'achat).</p>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-p="mine">Ma config</button>
+      <button class="tab" data-p="friend">Config du pote</button>
+      <button class="tab" data-p="compare">Comparaison</button>
+    </nav>
   </header>
 
-  <nav class="tabs" id="tabs"></nav>
-
-  <main id="panels"></main>
-
-  <h2 class="section-h">À quoi sert chaque élément ?</h2>
-  <p class="section-sub">Le vocabulaire de base, en clair. Déplie ce qui t'intéresse.</p>
-  <div id="glossary"></div>
-
-  <h2 class="section-h">Commander depuis la France</h2>
-  <p class="section-sub">Deux voies, souvent complémentaires.</p>
-  <div class="order">
-    <div class="box">
-      <h4>Boutiques françaises</h4>
-      <p>Livraison rapide, SAV en français, pas de douane. Spécialistes « exo » : Des Poissons Si Grands, Top Fishing, Nootica, Exotic Anglers, Maguro Pro Shop, Seabass Lure Shop. Idéal pour démarrer sereinement.</p>
+  <!-- MINE -->
+  <section class="panel on" id="p-mine">
+    <p class="intro">Version recommandée : light jigging fin et fiable, la <b>canne intégrée</b>, le leader rééquilibré. Mets la canne à <b>0</b> si tu ne la commandes pas tout de suite. Liens : <b style="color:var(--foam)">direct</b> = fiche produit · <b style="color:var(--muted)">recherche</b> = recherche pré-remplie.</p>
+    <div class="controls">
+      <div class="toggle"><span class="lab">Moulinet</span>
+        <div class="seg" id="reelSeg">
+          <button class="on" data-reel="caldia">Caldia SW · 239 €</button>
+          <button data-reel="bg">BG 4000 · 119 €</button>
+        </div>
+      </div>
     </div>
-    <div class="box">
-      <h4>Import Japon (JDM)</h4>
-      <p>Plat, Digitaka, JDM Tackle Heaven : souvent nettement moins cher sur les Shimano/Daiwa, mais compte les délais (1–3 sem.) et d'éventuels frais de douane/TVA à l'import. À réserver si tu n'es pas pressé.</p>
+    <table><thead><tr><th>Produit</th><th class="ctr">Prix</th><th class="ctr">Nb</th><th class="num">Total</th></tr></thead>
+      <tbody id="rows-mine"></tbody></table>
+    <div class="grand"><span class="lab">Prix total</span><span class="val"><span id="tot-mine">0</span><small> €</small></span></div>
+    <div class="notes"><h4>Notes</h4><ul>
+      <li><b>Moulinet</b> : Caldia SW plus léger et scellé (MagSeal) ; BG ~120 € de moins mais à rincer religieusement (non scellé).</li>
+      <li><b>Leader 30–40 lb</b> : équilibré avec la PE2, meilleure action du jig.</li>
+      <li><b>Meilleur site : Pecheur.com</b> pour grouper en un colis rapide ; Maguro / Pêche Extrême pour les jigs exo manquants (Sea Falcon…).</li>
+    </ul></div>
+  </section>
+
+  <!-- FRIEND -->
+  <section class="panel" id="p-friend">
+    <p class="intro">La config exacte de ton collègue, telle que dans son tableau. Solide et bien pensée, montée pour le budget. <b>Deux particularités</b> : pas de canne listée, et un leader 57 lb (anti-corail, mais costaud).</p>
+    <table><thead><tr><th>Produit</th><th class="ctr">Prix</th><th class="ctr">Nb</th><th class="num">Total</th></tr></thead>
+      <tbody id="rows-friend"></tbody></table>
+    <div class="grand"><span class="lab">Prix total</span><span class="val"><span id="tot-friend">0</span><small> €</small></span></div>
+    <div class="notes"><h4>Notes</h4><ul>
+      <li><b>Pas de canne</b> dans son tableau — soit déjà possédée, soit à ajouter (~150 € pour être au niveau).</li>
+      <li><b>Leader 57 lb</b> sur PE2 : très costaud (assurance corail) mais bride l'action et casse plus haut sur accroc.</li>
+      <li>Payé ~456 € sur Pecheur.com (livraison + petite promo −25 €).</li>
+    </ul></div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="panel" id="p-compare">
+    <p class="intro">Les deux configs sont proches — normal, tu as repris ses bonnes idées. Voici poste par poste ce qui change.</p>
+    <div class="cmp">
+      <div class="cmp-head"><div class="lbl">Poste</div><div class="me">Ma config</div><div class="you">Config du pote</div></div>
+      <div id="cmp-body"></div>
     </div>
-  </div>
+    <div class="verdict">
+      <h4>Le verdict</h4>
+      <p>Vos boîtes de jigs et votre quincaillerie sont quasi identiques — tu as bien copié ce qu'il a réussi. Les <b>trois seules vraies différences</b> :</p>
+      <p><b>1. Le moulinet</b> : Caldia SW (léger, scellé) chez toi vs BG (rustique, budget) chez lui. C'est un arbitrage confort/durabilité contre prix — les deux sont valables.</p>
+      <p><b>2. Le leader</b> : 30–40 lb (équilibré, plus déclenchant) chez toi vs 57 lb (assurance corail maximale) chez lui. Différence d'école.</p>
+      <p><b>3. La canne</b> : intégrée chez toi, absente de son tableau. C'est ce qui rapproche vos totaux une fois ajoutée.</p>
+      <p>En clair : <b>ta config est une version un cran plus fine et confortable de la sienne</b>. Lui a optimisé le budget ; toi le plaisir et la durabilité. Tu choisis selon ta priorité.</p>
+    </div>
+  </section>
 
-  <footer>
-    Prix <b>indicatifs</b> relevés en juin 2026 — ils bougent selon les promos, le stock et le change yen. <b>Vérifie toujours le prix et la dispo sur la fiche produit avant d'acheter.</b><br>
-    Comparateur monté sur la base de ton setup de référence : Daiwa Caldia SW · canne light jigging PE0.8–1.5 · tresse PE1.5 · leader fluoro 25 lb · jig tungstène.
-  </footer>
-
+  <footer>Prix indicatifs · juin 2026 — vérifie prix &amp; stock sur chaque fiche avant d'acheter.</footer>
 </div>
 
 <script>
-const RET = {
-  nootica:"https://www.nootica.fr/moulinet-spinning-daiwa-caldia-sw-23.html",
-  leurredelapeche:"https://www.leurredelapeche.fr/13643-moulinet-spinning-daiwa-caldia-sw-2023.html",
-  pecheaventure:"https://pecheaventure.fr/frein-avant/34452-moulinet-frein-avant-daiwa-caldia-sw-2023-4000d-cxh-4550133220661.html",
-  seabass:"https://www.seabasslureshop.com/daiwa-caldia-sw-4000-dcxh.html",
-  dpsg_rod:"https://www.despoissonssigrands.com/cannes-slow-jigging-jigging-light/46128-canne-major-craft-crostage-crx-slow-jig.html",
-  dpsg_cat:"https://www.despoissonssigrands.com/868-materiel-slow-jigging-mer",
-  tf_solpara:"https://www.top-fishing.fr/catalogue/article/canne-major-craft-solpara-light-jigging.html",
-  tf_rods:"https://www.top-fishing.fr/catalogue/cannes-jigging/major-craft/jigging/nouveautes",
-  tf_jig:"https://www.top-fishing.fr/catalogue/article/jig-major-craft-jigpara-tg-40g.html",
-  exotic_rod:"https://www.exotic-anglers.fr/vente/951-extreme-anglers-pe1-light-jigging.html",
-  exotic:"https://www.exotic-anglers.fr",
-  maguro_jig80:"https://www.maguro-pro-shop.com/fr/product/major-craft-saltwater-tungsten-jigging-lure-jigpara-tg-80g/",
-  maguro_jig32:"https://www.maguro-pro-shop.com/fr/product/major-craft-shore-boat-ultimate-jigging-lure-jigpara-tungsten-32g/",
-  maguro:"https://www.maguro-pro-shop.com/fr/",
-  amazon_jig:"https://www.amazon.fr/MAJOR-Saltwater-Tungsten-Leurre-JIGPARA/dp/B0847XL3M2",
-  specialiste:"https://www.specialiste-leurres.com/fr/peche-aux-leurres/jigs-slow-jigs-casting-jigs/jigpara-tg.html",
-  wayoff:"https://www.wayoffishing.fr/produit/jigpara-tg/",
-  pechextreme:"https://www.pechextreme.com/en/350-slow-jigging-rods"
+const G = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " achat");
+const TF = "https://www.top-fishing.fr/catalogue/article/";
+
+const REELS = {
+  caldia:{prod:"Moulinet Daiwa Caldia SW 4000D-CXH", spec:"290 g / frein 12 kg / MagSealed / PE1.5–200m", prix:239,
+    url:"https://pecheur-peche.com/PROMO-moulinet-peche-spinning-casting-mouche-traine-recuperateur-frein-avant-frein-arriere-trolling/8007-caldia-23-sw-4000-d-cxh-moulinet-spinning-daiwa-4550133220661.html", direct:true},
+  bg:{prod:"Moulinet Daiwa BG 4000", spec:"robuste / abordable / à rincer (non scellé)", prix:119, url:G("Daiwa BG 4000 moulinet spinning"), direct:false}
 };
+let reel = "caldia";
 
-// reusable elements
-const E = {
-  line:{role:"Tresse (le fil principal)",name:"Tresse PE1.5 — YGK / Varivas / Sufix",price:"~35 €",
-    desc:"Le fil sur le moulinet. La tresse (« PE ») est fine et ne s'étire pas : tu sens tout et tu lances loin. PE1.5 = le bon équilibre finesse / solidité pour débuter.",
-    g:["Très sensible, zéro élasticité","Fin = lance loin, descend vite"],
-    b:["Coupe vite sur le corail (d'où le leader)","À surveiller, change-la si abîmée"],
-    buys:[["Top Fishing",RET.tf_rods],["Nootica",RET.nootica]]},
-  leader:{role:"Bas de ligne (leader)",name:"Fluorocarbone 25–30 lb — Varivas / Seaguar",price:"~22 €",
-    desc:"Le bout transparent et résistant à l'abrasion noué entre la tresse et le jig. Invisible dans l'eau, il encaisse le frottement sur le corail. On le raccorde à la tresse au nœud FG.",
-    g:["Discret, résiste à l'abrasion","Amortit les coups de tête du poisson"],
-    b:["Nœud FG à apprendre (tutos vidéo)"],
-    buys:[["Maguro",RET.maguro],["Top Fishing",RET.tf_rods]]},
-  hw:{role:"Quincaillerie",name:"Assist hooks + anneaux soudés + pince",price:"~50 €",
-    desc:"Hameçons « assist » (BKK, Owner, Shout), anneaux soudés/split rings costauds (Owner Hyper Wire) et une pince à split rings. C'est souvent là que ça lâche sur un bon poisson — ne lésine pas.",
-    g:["Évite la casse au mauvais moment","Change de jig en quelques secondes"],
-    b:["Petit budget facile à oublier"],
-    buys:[["Maguro",RET.maguro],["Exotic Anglers",RET.exotic]]}
-};
+const DECOY = TF+"hamecon-decoy-dj-88.html";
+const RAPALA = TF+"pince-rapala-magnetique-rcd.html";
+const HYPER = "https://www.peche-leurre-evolution.com/en/catalogue-OWNER-Split-Ring-Hyper-Wire,651.html";
+const JBRAID = "https://www.ardent-peche.com/fr/p/57945-tresse-daiwa-j-braid-grand-x8-multicolore-300m.html";
+const JPTG = TF+"jig-major-craft-jigpara-tg-40g.html";
 
-const CONFIGS = [
-{ id:"start", name:"Smart Start", price:"~676 €", badge:"Recommandé",
-  who:"Le meilleur choix pour débuter", title:"Light Jigging — démarrage malin",
-  blurb:"La copie intelligente de ton setup de référence : léger, fun, fiable, sans payer le superflu. Increvable en milieu salé grâce au MagSeal, et tu restes très loin sous ton budget.",
-  items:[
-    {role:"Moulinet",name:"Daiwa Caldia SW 4000D-CXH",price:"~239 €",
-     desc:"Le moulinet de ta photo. <b>290 g, frein 12 kg, corps monocoque + MagSealed</b> (barrière magnétique anti-sel). Reprend des technos de gammes premium à prix milieu de gamme. La pièce qui range, freine et remonte le fil.",
-     g:["Léger = animer le jig toute la journée sans fatigue","Étanchéité MagSeal idéale en tropical","Fluide et rigide pour son prix"],
-     b:["Frein 12 kg : un très gros poisson peut te déborder","Taille 4000 = capacité de fil limitée"],
-     buys:[["Nootica",RET.nootica],["Leurre de la Pêche",RET.leurredelapeche],["Pêche Aventure",RET.pecheaventure],["Seabass Lure Shop",RET.seabass]]},
-    {role:"Canne",name:"Major Craft Crostage / Solpara Light Jigging",price:"~150 €",
-     desc:"Une canne légère et nerveuse en PE0.8–1.5. C'est elle qui anime le jig (coups de scion) et amortit le combat. Major Craft = excellent rapport qualité/prix, valeur sûre des débutants.",
-     g:["Nerveuse : anime bien les petits jigs","Légère, agréable des heures durant","Marque éprouvée, dispo partout"],
-     b:["Pas taillée pour brider un monstre"],
-     buys:[["Des Poissons Si Grands",RET.dpsg_rod],["Top Fishing",RET.tf_solpara]]},
-    E.line, E.leader,
-    {role:"Jigs",name:"Major Craft Jigpara TG (tungstène) 24–60 g ×10–12",price:"~180 €",
-     desc:"Le leurre. Version <b>tungstène</b> : plus dense que le plomb donc plus compact, il coule vite et tient mieux dans le courant de passe. Revêtement 5 couches anti-écaillage. Prends un éventail de poids et couleurs (bleu/argent, rose, glow).",
-     g:["Coule vite, parfait dans le courant","Profil discret = touches des poissons méfiants","Peinture solide qui ne s'écaille pas"],
-     b:["Plus cher que le plomb","Cassant si tu le fais tomber sur du dur"],
-     buys:[["Top Fishing",RET.tf_jig],["Maguro 32 g",RET.maguro_jig32],["Amazon.fr",RET.amazon_jig],["Spécialiste Leurres",RET.specialiste]]},
-    E.hw
-  ]},
-
-{ id:"premium", name:"Premium LJ", price:"~1 093 €", badge:"",
-  who:"Quasi haut de gamme, sans excès", title:"Light Jigging — premium raisonné",
-  blurb:"Tu montes d'un cran sur le moulinet et la canne sans tomber dans le flagship. ~90 % des sensations d'un Stella/Saltiga, pour bien moins cher. Le sweet spot des pratiquants sérieux.",
-  items:[
-    {role:"Moulinet",name:"Shimano Twin Power SW 4000 / Daiwa Certate SW 4000",price:"~500 €",
-     desc:"Le « presque flagship ». Plus rigide, frein plus puissant et plus progressif que le Caldia, étanchéité renforcée. C'est ce que beaucoup utilisent réellement en light jigging.",
-     g:["Frein plus fort et plus fin","Rigidité et longévité supérieures","Reste léger et fluide"],
-     b:["Le double du prix d'un Caldia","Gain peu sensible pour un grand débutant"],
-     buys:[["Maguro",RET.maguro],["Top Fishing",RET.tf_rods]]},
-    {role:"Canne",name:"Major Craft Crostage (haut) / Tailwalk / Temple Reef",price:"~220 €",
-     desc:"Blank plus fin et plus sensible, meilleurs anneaux. Tu sens davantage la touche et le jig travaille mieux. Une canne qui te suivra des années.",
-     g:["Sensibilité et réserve de puissance accrues","Anneaux/qualité de finition supérieurs"],
-     b:["Différence subtile au début"],
-     buys:[["Pêche Extrême",RET.pechextreme],["Des Poissons Si Grands",RET.dpsg_cat]]},
-    {role:"Tresse",name:"Tresse PE1.5 — Varivas / YGK haut de gamme",price:"~45 €",
-     desc:"Tresse premium : rond plus régulier, glisse mieux dans les anneaux, dure plus longtemps. Même rôle que la tresse standard, en mieux fini.",
-     g:["Plus durable et plus régulière","Meilleure glisse au lancer"],
-     b:["Prix au mètre plus élevé"],
-     buys:[["Top Fishing",RET.tf_rods],["Maguro",RET.maguro]]},
-    {...E.leader, price:"~28 €", name:"Fluorocarbone 25–30 lb — Seaguar premium"},
-    {role:"Jigs",name:"Jigpara TG + Hayabusa Jack Eye (tungstène) ×12–14",price:"~240 €",
-     desc:"On ajoute des Hayabusa (peinture 6 couches très solide) à côté des Jigpara. Plus de formes et de couleurs pour s'adapter à l'humeur du poisson et au récif.",
-     g:["Choix élargi de formes/couleurs","Finitions très résistantes"],
-     b:["Budget jigs en hausse"],
-     buys:[["Maguro 80 g",RET.maguro_jig80],["Way of Fishing",RET.wayoff],["Top Fishing",RET.tf_jig]]},
-    {...E.hw, price:"~60 €"}
-  ]},
-
-{ id:"top", name:"Le Top Absolu", price:"~1 780 €", badge:"",
-  who:"Le meilleur du marché", title:"Light Jigging — le haut du panier",
-  blurb:"Si le plaisir de l'objet compte autant que la pêche. Tu y es : flagship Shimano/Daiwa + canne de référence. Magnifique — en gardant en tête que le corail ne fait pas de différence de prix.",
-  items:[
-    {role:"Moulinet",name:"Shimano Stella SW 4000 / Daiwa Saltiga 4000",price:"~850 €",
-     desc:"Les deux fers de lance du marché. Fluidité, rigidité et étanchéité au sommet ; le Saltiga 4000 monte à ~22 lb de frein. Un moulinet pour la vie.",
-     g:["Référence absolue de fluidité/solidité","Frein le plus puissant de la sélection","Valeur de revente excellente"],
-     b:["Très cher pour un débutant","Douloureux à perdre sur le corail"],
-     buys:[["Maguro",RET.maguro],["Top Fishing",RET.tf_rods]]},
-    {role:"Canne",name:"Daiwa Saltiga LJ (Light Jigging)",price:"~480 €",
-     desc:"La canne light jigging de référence : blank MEGATOP ultra-sensible, carbone X45, anneaux Fuji SiC. Le top de la techno actuelle.",
-     g:["Sensibilité et légèreté exceptionnelles","Backbone solide malgré la finesse"],
-     b:["Prix élevé","Surdimensionnée pour un grand débutant"],
-     buys:[["Pêche Extrême",RET.pechextreme],["Maguro",RET.maguro]]},
-    {...E.line, price:"~50 €", name:"Tresse PE1.5 — Varivas haut de gamme"},
-    {...E.leader, price:"~30 €", name:"Fluorocarbone 25–30 lb — Seaguar Premier"},
-    {role:"Jigs",name:"Jigpara TG + Hayabusa + Sea Falcon / Shout ×14–16",price:"~300 €",
-     desc:"Un coffret complet incluant des jigs premium japonais (Sea Falcon, Shout) sculptés à la main. Actions très abouties, mais à réserver aux spots sans trop de casse.",
-     g:["Actions premium, très déclenchantes","Finitions main durables"],
-     b:["25–40 € pièce : ça pique quand on en perd"],
-     buys:[["Maguro",RET.maguro],["Spécialiste Leurres",RET.specialiste]]},
-    {...E.hw, price:"~70 €", name:"Assist hooks premium + anneaux + pince"}
-  ]},
-
-{ id:"medium", name:"Medium Passe-Partout", price:"~765 €", badge:"Le 2ᵉ combo",
-  who:"Le combo des locaux pour le tout-venant", title:"Medium polyvalent — passe-partout",
-  blurb:"Un cran au-dessus du light jigging : le combo que beaucoup de pêcheurs de Polynésie emmènent pour le tout-venant (carangues, mérous, barracudas moyens) et avoir une chance sur du plus gros. Idéal en 2ᵉ ensemble en complément du Smart Start.",
-  items:[
-    {role:"Moulinet",name:"Shimano Saragosa SW 5000 / Daiwa Caldia SW 6000",price:"~280 €",
-     desc:"Un moulinet mer plus capacitaire et plus costaud que le 4000, avec plus de fil et un frein plus fort. La référence robuste et abordable des pêches exo polyvalentes.",
-     g:["Plus de fil + frein plus fort = encaisse du plus gros","Très fiable et abordable","Étanchéité correcte pour le tropical"],
-     b:["Plus lourd à animer en vertical","Moins fin que le 4000 sur les petits poissons"],
-     buys:[["Nootica",RET.nootica],["Top Fishing",RET.tf_rods]]},
-    {role:"Canne",name:"Canne 30–120 g (Major Craft / Daiwa Powermesh)",price:"~160 €",
-     desc:"Une canne plus puissante (jusqu'à ~120 g) qui lance loin et permet aussi le jig et le leurre de surface (popper/stickbait) si une chasse démarre. Polyvalente du bord comme du bateau.",
-     g:["Lance loin, polyvalente jig + surface","Réserve de puissance sur poisson moyen"],
-     b:["Trop raide pour le micro-jig fin"],
-     buys:[["Des Poissons Si Grands",RET.dpsg_cat],["Top Fishing",RET.tf_rods]]},
-    {...E.line, price:"~45 €", name:"Tresse PE2–PE3 — YGK / Sufix"},
-    {...E.leader, price:"~25 €", name:"Fluorocarbone 40–50 lb (corail/gros poisson)"},
-    {role:"Jigs & leurres",name:"Casting jigs 60–150 g + stickbaits / poppers",price:"~200 €",
-     desc:"Jigs plus lourds pour le courant et le fond, plus quelques leurres de surface pour exploiter une chasse de carangues. C'est la boîte « tout-venant ».",
-     g:["Couvre fond et surface","Va chercher les poissons plus actifs/gros"],
-     b:["Plus encombrant et plus cher à perdre"],
-     buys:[["Top Fishing",RET.tf_jig],["Maguro",RET.maguro]]},
-    {...E.hw, price:"~55 €"}
-  ]}
+const MY_ITEMS = [
+  {prod:"Canne Major Craft Crostage Light Jigging", spec:"PE0.8–2 / ~100–150 g / 1,90–2,00 m", prix:150, nb:1,
+    url:"https://www.despoissonssigrands.com/cannes-slow-jigging-jigging-light/46128-canne-major-craft-crostage-crx-slow-jig.html", direct:true},
+  {prod:"Tresse Daiwa J-Braid Grand X8 multicolore", spec:"300 m / PE2", prix:42.9, nb:1, url:JBRAID, direct:true},
+  {prod:"Fluoro leader (Seaguar / Varivas)", spec:"50 m / 30–40 lb", prix:25, nb:1, url:G("Seaguar fluorocarbone leader 30 40 lb"), direct:false},
+  {prod:"Anneaux soudés Owner Solid Ring", spec:"pack / 5 mm / 68 kg", prix:6.9, nb:2, url:G("Owner solid ring 5mm"), direct:false},
+  {prod:"Anneaux brisés Owner Hyper Wire", spec:"n°6 / 31 kg / 6,2 mm", prix:7.9, nb:3, url:HYPER, direct:true},
+  {prod:"Pince Rapala RCD Magnétique", spec:"split rings / coupante", prix:28.99, nb:1, url:RAPALA, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N1/0 / ×3", prix:9.5, nb:1, url:DECOY, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N2/0 / ×3", prix:9.5, nb:3, url:DECOY, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N3/0 / ×2", prix:9.5, nb:2, url:DECOY, direct:true},
+  {prod:"Émerillon Owner ball bearing inox", spec:"par 2 / N0 / 28 kg", prix:7.95, nb:2, url:G("Owner ball bearing swivel inox"), direct:false},
+  {prod:"Boîte Meiho VS-3040", spec:"modulable", prix:22.95, nb:1, url:G("Meiho VS-3040 boite"), direct:false},
+  {cat:"Jigs — mix premium + consommables · 40–110 g"},
+  {prod:"Major Craft Jigpara Slow 50 g", spec:"bleu zèbre", prix:14.6, nb:1, url:G("Major Craft Jigpara Slow 50g"), direct:false},
+  {prod:"Sea Falcon Z-Slow 70 g", spec:"rose · premium", prix:19.9, nb:1, url:G("Sea Falcon Z-Slow 70g jig"), direct:false},
+  {prod:"Daiwa Saltiga SK 60 g", spec:"bleu rose", prix:11.8, nb:1, url:G("Daiwa Saltiga SK jig 60g"), direct:false},
+  {prod:"Sakura Locolong 80 g", spec:"calamar", prix:11.9, nb:1, url:G("Sakura Locolong 80g jig"), direct:false},
+  {prod:"Sakura Locolong 60 g", spec:"bleu", prix:10.9, nb:1, url:G("Sakura Locolong 60g jig"), direct:false},
+  {prod:"Major Craft Jigpara Vertical Long 100 g", spec:"bleu", prix:14.8, nb:1, url:G("Major Craft Jigpara Vertical Long 100g"), direct:false},
+  {prod:"Williamson Benthos Speed 100 g", spec:"jaune", prix:9.99, nb:1, url:G("Williamson Benthos Speed 100g jig"), direct:false},
+  {prod:"Daiwa Saltiga SK 110 g", spec:"sardine", prix:13.4, nb:1, url:G("Daiwa Saltiga SK jig 110g"), direct:false},
+  {prod:"Major Craft Jigpara TG 40 g (tungstène)", spec:"courant fort", prix:15, nb:2, url:JPTG, direct:true},
+  {prod:"Jigs conso (Seika / Noeby) 40–60 g", spec:"lot à perdre sur le corail", prix:5, nb:4, url:G("slow pitch jig 60g lot pas cher"), direct:false},
 ];
 
-const GLOSSARY = [
-  ["Moulinet","Range, freine, remonte","La « bobine » qui stocke le fil, le récupère quand tu tournes la manivelle, et laisse filer du fil via le <b>frein</b> quand un gros poisson tire — pour ne pas casser. En light jigging on prend du <b>spinning</b> taille 4000 : simple et léger."],
-  ["Canne","Anime et combat","Elle donne vie au jig (coups de scion) et amortit les coups de tête du poisson. En light jigging elle est <b>fine et nerveuse</b>, notée en PE (ici PE0.8–1.5)."],
-  ["Tresse (PE)","Le fil principal","Fil tressé fin et sans élasticité : tu sens tout et tu lances loin. Le chiffre PE indique la grosseur (PE1.5 = léger-polyvalent). Inconvénient : elle coupe sur le corail, d'où le leader."],
-  ["Leader (bas de ligne)","Le maillon discret","Bout de fluorocarbone transparent noué au bout de la tresse. Invisible dans l'eau et résistant à l'abrasion du récif. Relié à la tresse au <b>nœud FG</b>."],
-  ["Jig","Le leurre","Morceau de métal qui imite un petit poisson. On le laisse couler puis on l'anime vers le haut. En <b>tungstène</b> : plus dense, plus compact, coule vite — idéal dans le courant des passes."],
-  ["Assist hook & anneaux","La quincaillerie","Hameçons montés sur tresse (assist) + anneaux soudés reliant jig et leader. Petits mais critiques : c'est souvent eux qui cèdent sur un beau poisson."],
-  ["Light jigging / SLJ","La technique","Jig léger sur matériel fin : plus de touches, plus de fun, beaucoup de variété. On vise des poissons moyens — et un gros surgit parfois (qu'on perd parfois aussi : c'est le jeu)."]
+const FRIEND_ITEMS = [
+  {prod:"Moulinet Daiwa BG 4000", spec:"robuste / budget", prix:119, nb:1, url:G("Daiwa BG 4000 moulinet spinning"), direct:false},
+  {prod:"Tresse Daiwa J-Braid x8 Grand", spec:"300 m / multicolor / PE2", prix:42.9, nb:1, url:JBRAID, direct:true},
+  {prod:"Fluoro Seaguar FXR", spec:"50 m / 57,3 lb", prix:29.95, nb:1, url:G("Seaguar FXR fluorocarbone"), direct:false},
+  {prod:"Anneaux soudés Owner Solid Ring", spec:"pack / 5 mm / 68 kg", prix:6.9, nb:2, url:G("Owner solid ring 5mm"), direct:false},
+  {prod:"Anneaux brisés Owner Hyper Wire", spec:"n°6 / 31 kg / 6,2 mm", prix:7.9, nb:3, url:HYPER, direct:true},
+  {prod:"Pince Rapala RCD Magnétique", spec:"split rings / coupante", prix:28.99, nb:1, url:RAPALA, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N1/0 / ×3", prix:9.5, nb:1, url:DECOY, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N2/0 / ×3", prix:9.5, nb:3, url:DECOY, direct:true},
+  {prod:"Assist Decoy DJ-88", spec:"pack / N3/0 / ×2", prix:9.5, nb:2, url:DECOY, direct:true},
+  {prod:"Émerillon Owner ball bearing inox", spec:"par 2 / N0 / 28 kg", prix:7.95, nb:2, url:G("Owner ball bearing swivel inox"), direct:false},
+  {prod:"Boîte Meiho VS-3040", spec:"modulable", prix:22.95, nb:1, url:G("Meiho VS-3040 boite"), direct:false},
+  {cat:"Jigs — sa boîte"},
+  {prod:"Major Craft Jigpara Slow 50 g", spec:"bleu zèbre", prix:14.6, nb:1, url:G("Major Craft Jigpara Slow 50g"), direct:false},
+  {prod:"Seika Predator Sea Rock 40 g", spec:"blanc rose · conso", prix:5, nb:1, url:G("Seika predator sea rock 40g"), direct:false},
+  {prod:"Sea Falcon Z-Slow 70 g", spec:"rose · premium", prix:19.9, nb:1, url:G("Sea Falcon Z-Slow 70g jig"), direct:false},
+  {prod:"Daiwa Saltiga SK 60 g", spec:"bleu rose", prix:11.8, nb:1, url:G("Daiwa Saltiga SK jig 60g"), direct:false},
+  {prod:"Sakura Locolong 80 g", spec:"calamar", prix:11.9, nb:1, url:G("Sakura Locolong 80g jig"), direct:false},
+  {prod:"Noeby slow pitch jig 60 g", spec:"lot de 4 (Vinted)", prix:3.5, nb:4, url:G("Noeby slow pitch jig 60g"), direct:false},
+  {prod:"Sakura Locolong 60 g", spec:"bleu", prix:10.9, nb:1, url:G("Sakura Locolong 60g jig"), direct:false},
+  {prod:"Major Craft Jigpara Vertical Long 100 g", spec:"bleu", prix:14.8, nb:1, url:G("Major Craft Jigpara Vertical Long 100g"), direct:false},
+  {prod:"Williamson Benthos Speed 100 g", spec:"jaune", prix:9.99, nb:1, url:G("Williamson Benthos Speed 100g jig"), direct:false},
+  {prod:"Daiwa Saltiga SK 110 g", spec:"bleu jaune sardine", prix:13.4, nb:1, url:G("Daiwa Saltiga SK jig 110g"), direct:false},
 ];
 
-// ---- RENDER ----
-const tabs=document.getElementById('tabs'), panels=document.getElementById('panels');
-CONFIGS.forEach((c,i)=>{
-  const t=document.createElement('button');
-  t.className='tab'+(i===0?' on':'');
-  t.innerHTML=(c.badge?`<span class="badge">${c.badge}</span>`:'')+
-    `<span class="t-name">${c.name}</span><span class="t-price">${c.price}</span>`;
-  t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
-    t.classList.add('on');document.getElementById('p-'+c.id).classList.add('on');
-    window.scrollTo({top:tabs.offsetTop-20,behavior:'smooth'});};
-  tabs.appendChild(t);
+const fmt = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 
-  const p=document.createElement('section');
-  p.className='panel'+(i===0?' on':'');p.id='p-'+c.id;
-  let html=`<div class="summary"><div class="desc"><h2><span class="who">${c.who}</span>${c.title}</h2><p>${c.blurb}</p></div>
-    <div class="total"><div class="lab">Total indicatif</div><div class="val">${c.price.replace('~','').replace(' €','')}<small> €</small></div></div></div><div class="items">`;
-  c.items.forEach(it=>{
-    const pros=(it.g||[]).map(x=>`<li class="g">${x}</li>`).join('');
-    const cons=(it.b||[]).map(x=>`<li class="b">${x}</li>`).join('');
-    const buys=(it.buys||[]).map((b,j)=>`<a class="buy${j>0?' alt':''}" href="${b[1]}" target="_blank" rel="noopener">${b[0]}</a>`).join('');
-    html+=`<div class="item"><div class="item-top"><div><div class="role">${it.role}</div><h3>${it.name}</h3></div><div class="price">${it.price}</div></div>
-      <p class="role-desc">${it.desc}</p><ul class="pc">${pros}${cons}</ul><div class="buys">${buys}</div></div>`;
+function rowHTML(it,nb,id){
+  const tr=document.createElement('tr');
+  if(it.cat){tr.className='sec';tr.innerHTML=`<td colspan="4">${it.cat}</td>`;return tr;}
+  const cls=it.direct?'direct':'search', tag=it.direct?'direct':'recherche';
+  tr.innerHTML=`<td><div class="prod">${it.prod}</div><div class="spec">${it.spec}</div>
+      <a class="buy ${cls}" href="${it.url}" target="_blank" rel="noopener">commander <span class="tag">${tag}</span> ↗</a></td>
+    <td class="num">${fmt(it.prix)} €</td>
+    <td class="ctr"><input class="qty" type="number" min="0" value="${nb}" data-prix="${it.prix}" data-id="${id}"></td>
+    <td class="num"><span class="line-tot" data-line="${id}">${fmt(it.prix*nb)} €</span></td>`;
+  return tr;
+}
+function renderTable(tbodyId, items, totId, prepend){
+  const tb=document.getElementById(tbodyId);tb.innerHTML='';
+  if(prepend) tb.appendChild(rowHTML(prepend,1,tbodyId+'-reel'));
+  items.forEach((it,i)=>tb.appendChild(rowHTML(it,it.nb,tbodyId+'-'+i)));
+  recalc(tbodyId,totId);
+}
+function recalc(tbodyId,totId){
+  let total=0;const tb=document.getElementById(tbodyId);
+  tb.querySelectorAll('input.qty').forEach(inp=>{
+    const lt=parseFloat(inp.dataset.prix)*(parseFloat(inp.value)||0);total+=lt;
+    const s=tb.querySelector(`[data-line="${inp.dataset.id}"]`);if(s)s.textContent=fmt(lt)+' €';
   });
-  html+=`</div>`;
-  p.innerHTML=html;panels.appendChild(p);
-});
+  document.getElementById(totId).textContent=fmt(total);
+  return total;
+}
+function baseTotal(items){return items.filter(x=>!x.cat).reduce((s,x)=>s+x.prix*x.nb,0);}
 
-const glo=document.getElementById('glossary');
-GLOSSARY.forEach(g=>{
-  const d=document.createElement('details');d.className='acc';
-  d.innerHTML=`<summary><span>${g[0]}</span><span class="q">${g[1]}</span></summary><div class="body">${g[2]}</div>`;
-  glo.appendChild(d);
+function renderAll(){
+  renderTable('rows-mine', MY_ITEMS, 'tot-mine', REELS[reel]);
+  renderTable('rows-friend', FRIEND_ITEMS, 'tot-friend', null);
+  renderCompare();
+}
+function renderCompare(){
+  const myNoCanne = REELS[reel].prix + baseTotal(MY_ITEMS) - 150;
+  const myCanne = myNoCanne + 150;
+  const fr = baseTotal(FRIEND_ITEMS);
+  const rows = [
+    ["Moulinet", REELS[reel].prod.replace('Moulinet ','')+" · <b>"+fmt(REELS[reel].prix)+" €</b>", "Daiwa BG 4000 · 119 €", "Caldia = plus léger + scellé ; BG = rustique mais imbattable au prix."],
+    ["Canne", "Major Craft Crostage LJ · <b>150 €</b> (intégrée)", "Absente du tableau", "LE poste qui diffère : il doit l'ajouter pour être au niveau."],
+    ["Tresse", "J-Braid Grand X8 · PE2", "J-Braid x8 Grand · PE2", "Identique — bon choix."],
+    ["Leader", "Fluoro <b>30–40 lb</b>", "Fluoro 57 lb", "Toi : équilibré + action. Lui : assurance corail max."],
+    ["Quincaillerie", "Owner + Decoy ×3 + Rapala + Meiho", "Owner + Decoy ×3 + Rapala + Meiho", "Identique — tu l'as copiée, rien à redire."],
+    ["Jigs", "Mix premium + conso <b>+ 2 tungstène</b>", "Mix premium + conso (plomb)", "Quasi identique ; toi un peu de tungstène pour le courant."],
+    ["Total", "<b>"+fmt(myNoCanne)+" €</b> sans canne ("+fmt(myCanne)+" € avec)", fmt(fr)+" € (sans canne)", "Écart ≈ moulinet + jigs ; quasi nul une fois sa canne ajoutée."],
+    ["Philosophie", "Light jigging fin & confort", "Budget robuste polyvalent", "Deux bonnes voies, juste un curseur différent."]
+  ];
+  document.getElementById('cmp-body').innerHTML = rows.map(r=>
+    `<div class="cmp-row"><div class="poste">${r[0]}<div class="diff">${r[3]}</div></div>
+     <div class="me">${r[1]}</div><div class="you">${r[2]}</div></div>`).join('');
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');document.getElementById('p-'+t.dataset.p).classList.add('on');
 });
+document.getElementById('reelSeg').addEventListener('click',e=>{
+  if(e.target.dataset.reel){reel=e.target.dataset.reel;
+    document.querySelectorAll('#reelSeg button').forEach(b=>b.classList.toggle('on',b===e.target));
+    renderTable('rows-mine',MY_ITEMS,'tot-mine',REELS[reel]);renderCompare();}
+});
+document.addEventListener('input',e=>{
+  if(e.target.classList.contains('qty')){
+    const tb=e.target.closest('tbody');
+    if(tb.id==='rows-mine')recalc('rows-mine','tot-mine');
+    else if(tb.id==='rows-friend')recalc('rows-friend','tot-friend');
+  }
+});
+renderAll();
 </script>
 </body>
 </html>
